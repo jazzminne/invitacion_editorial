@@ -3,14 +3,12 @@
 Invitaciones de boda (y otros eventos) en HTML, CSS y JavaScript, sin dependencias de compilación.
 Cada invitado recibe **su propio link**, con su nombre y los lugares que tiene reservados, y puede confirmar su asistencia.
 
-## Demos
+## Demo: Luxury Editorial
 
-| Evento | Estilo | Carpeta |
-|---|---|---|
-| Valentina & Sebastián | Luxury Editorial: apertura cinematográfica, animaciones con GSAP, galería con visor | [`sitio/valentina-y-sebastian`](sitio/valentina-y-sebastian) |
-| Ana & Luis | Clásica: sobre de entrada, botánica | [`sitio/ana-y-luis`](sitio/ana-y-luis) |
+**Valentina & Sebastián**, en [`sitio/valentina-y-sebastian`](sitio/valentina-y-sebastian): apertura cinematográfica,
+animaciones con GSAP, galería con visor y confirmación de asistencia con validación.
 
-Cada evento tiene:
+La carpeta del evento tiene:
 
 - `index.html`: la invitación. Link personal: `.../valentina-y-sebastian/?i=CODIGO`
 - `panel.html`: panel de los novios, con totales, confirmaciones y botón para mandar cada link por WhatsApp.

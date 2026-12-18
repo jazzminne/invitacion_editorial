@@ -1,5 +1,5 @@
 // Servidor solo para probar en tu compu. No se sube: lo que se publica es la carpeta "sitio".
-// Se porta como Cloudflare Pages: /ana-y-luis -> /ana-y-luis/ (conservando ?i=...).
+// Se porta como Cloudflare Pages: /valentina-y-sebastian -> /valentina-y-sebastian/ (conservando ?i=...).
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, extname, normalize } from "node:path";

@@ -4,3 +4,6 @@ Thumbs.db
 *.local
 .env
 .env.*
+
+# Invitaciones que no se suben al repositorio
+sitio/ana-y-luis/
