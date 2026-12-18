@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Valentina &amp; Sebastián · 24.10.2027</title>
+  <meta name="description" content="Dos almas, una hermosa historia. Domingo 24 de octubre de 2027 · Hacienda San Miguel, Guadalajara.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#171614">
+  <meta property="og:title" content="Valentina & Sebastián · Para siempre empieza aquí">
+  <meta property="og:description" content="24 · 10 · 2027 — Toca para abrir tu invitación">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1726766406089-0308c800b6b2?auto=format&fit=crop&w=1200&h=630&q=70">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script>
+    // Prepara las animaciones antes de pintar (si el teléfono no pide movimiento reducido)
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+  </script>
+</head>
+<body class="bloqueado">
+
+<!-- ======================= APERTURA ======================= -->
+<div class="intro" id="intro" aria-label="Apertura de la invitación">
+  <div class="intro-hojas" id="hojas">
+    <div class="hoja hoja-izq"><img alt="" data-foto="portada" data-ancho="100vw"></div>
+    <div class="hoja hoja-der"><img alt="" data-foto="portada" data-ancho="100vw"></div>
+    <div class="intro-velo"></div>
+  </div>
+
+  <p class="intro-frase" id="intro-frase"></p>
+
+  <div class="intro-centro">
+    <h1 class="intro-nombres" id="intro-nombres">
+      <span class="linea"><span class="palabra" data-letras id="intro-n1"></span></span>
+      <span class="amp" aria-hidden="true">&amp;</span>
+      <span class="linea"><span class="palabra" data-letras id="intro-n2"></span></span>
+    </h1>
+    <div class="intro-fecha" id="intro-fecha">
+      <span class="filete"></span><span id="intro-fecha-txt"></span><span class="filete"></span>
+    </div>
+    <p class="intro-para" id="intro-para"></p>
+    <button class="btn btn-claro" id="abrir" type="button"><span>Abrir invitación</span></button>
+  </div>
+</div>
+
+<!-- ======================= BARRA ======================= -->
+<nav class="barra" id="barra" aria-label="Navegación">
+  <a href="#inicio" class="barra-mono" id="barra-mono" aria-label="Inicio"></a>
+  <div class="barra-links">
+    <a href="#historia">Historia</a>
+    <a href="#detalles">Detalles</a>
+    <a href="#galeria">Galería</a>
+    <a href="#rsvp" class="barra-cta">Confirmar</a>
+  </div>
+</nav>
+
+<main id="contenido">
+
+  <!-- ===== Portada editorial ===== -->
+  <section class="portada" id="inicio">
+    <div class="portada-top">
+      <span>N.º 01 — Edición especial</span>
+      <span id="portada-fecha"></span>
+    </div>
+
+    <h2 class="portada-titulo" id="portada-titulo" aria-label=""></h2>
+
+    <div class="portada-pie">
+      <figure class="portada-foto revela-foto">
+        <img alt="Valentina y Sebastián abrazados, sonriendo" data-foto="editorial" data-ancho="(min-width: 900px) 30vw, 46vw">
+      </figure>
+      <div class="portada-texto">
+        <p class="portada-para sube" id="portada-para" hidden></p>
+        <p class="portada-sec sube" id="portada-sec"></p>
+        <p class="portada-lugares sube" id="portada-lugares" hidden></p>
+      </div>
+    </div>
+
+    <a class="desliza" href="#historia"><span>Desliza</span><i></i></a>
+  </section>
+
+  <!-- ===== Nuestra historia ===== -->
+  <section class="historia" id="historia">
+    <p class="etiqueta sube"><b>01</b> Nuestra historia</p>
+    <div class="historia-grid">
+      <figure class="historia-foto">
+        <div class="marco revela-foto"><img alt="La pareja en el campo, con montañas al fondo" data-foto="historia" data-ancho="(min-width: 900px) 50vw, 86vw" data-parallax></div>
+        <figcaption id="historia-pie"></figcaption>
+      </figure>
+      <div class="historia-texto">
+        <h3 class="titulo-anim" id="historia-titulo"></h3>
+        <p class="sube" id="historia-texto"></p>
+        <p class="firma sube" id="historia-firma"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cuenta regresiva ===== -->
+  <section class="cuenta" id="cuenta">
+    <p class="etiqueta sube"><b>02</b> La cuenta regresiva</p>
+    <h3 class="titulo-anim cuenta-titulo">Hasta el sí, faltan</h3>
+    <div class="reloj sube" role="timer" aria-live="off">
+      <div><span class="num" id="c-dias">0</span><small>Días</small></div>
+      <div><span class="num" id="c-horas">00</span><small>Horas</small></div>
+      <div><span class="num" id="c-min">00</span><small>Minutos</small></div>
+      <div><span class="num" id="c-seg">00</span><small>Segundos</small></div>
+    </div>
+    <p class="cuenta-fecha sube" id="cuenta-fecha"></p>
+  </section>
+
+  <!-- ===== Detalles ===== -->
+  <section class="detalles" id="detalles">
+    <div class="detalles-marco">
+      <p class="etiqueta etiqueta-clara sube"><b>03</b> El gran día</p>
+      <h3 class="titulo-anim detalles-lugar" id="det-lugar"></h3>
+
+      <div class="detalles-grid">
+        <dl class="datos">
+          <div class="sube"><dt>Fecha</dt><dd id="det-fecha"></dd></div>
+          <div class="sube"><dt>Hora</dt><dd id="det-hora"></dd></div>
+          <div class="sube"><dt>Lugar</dt><dd id="det-nombre"></dd></div>
+          <div class="sube"><dt>Dirección</dt><dd id="det-dir"></dd></div>
+          <div class="sube" id="det-etiqueta-fila"><dt>Vestimenta</dt><dd id="det-etiqueta"></dd></div>
+        </dl>
+        <figure class="detalles-foto">
+          <div class="marco revela-foto"><img alt="Anillo de compromiso" data-foto="detalles" data-ancho="(min-width: 900px) 34vw, 80vw" data-parallax></div>
+        </figure>
+      </div>
+
+      <div class="detalles-botones sube">
+        <a class="btn btn-claro" id="btn-mapa" target="_blank" rel="noopener"><span>Abrir en Google Maps</span></a>
+        <a class="btn btn-linea" id="btn-cal" target="_blank" rel="noopener"><span>Agregar al calendario</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Galería ===== -->
+  <section class="galeria" id="galeria">
+    <p class="etiqueta sube"><b>04</b> Galería</p>
+    <h3 class="titulo-anim galeria-titulo">Instantes</h3>
+    <div class="galeria-grid" id="galeria-grid"></div>
+  </section>
+
+  <!-- ===== Confirmación ===== -->
+  <section class="rsvp" id="rsvp">
+    <p class="etiqueta sube"><b>05</b> Confirmación</p>
+    <h3 class="titulo-anim">¿Nos acompañas?</h3>
+    <p class="rsvp-limite sube" id="rsvp-limite"></p>
+
+    <form class="formulario sube" id="form" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Nombre del invitado</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+        <p class="error" id="e-nombre" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="campo">
+        <legend>Confirmación</legend>
+        <div class="eleccion">
+          <label><input type="radio" name="va" value="si"><span id="op-si">Asistiré</span></label>
+          <label><input type="radio" name="va" value="no"><span id="op-no">No podré asistir</span></label>
+        </div>
+        <p class="error" id="e-va" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="campo" id="campo-acomp">
+        <label for="f-acomp">Número de acompañantes</label>
+        <select id="f-acomp" name="acompanantes"></select>
+        <p class="ayuda" id="ayuda-acomp"></p>
+      </div>
+
+      <div class="campo" id="campo-restr">
+        <label for="f-restr">Restricciones alimenticias <small>(opcional)</small></label>
+        <input id="f-restr" name="restricciones" type="text" maxlength="160" placeholder="Vegetariano, alergias…">
+      </div>
+
+      <button class="btn btn-oscuro btn-enviar" type="submit" id="enviar"><span>Enviar confirmación</span></button>
+      <p class="error" id="e-envio" aria-live="polite"></p>
+    </form>
+
+    <div class="gracias" id="gracias" hidden tabindex="-1">
+      <span class="gracias-linea"></span>
+      <p class="gracias-titulo" id="gracias-titulo"></p>
+      <p class="gracias-texto" id="gracias-texto"></p>
+      <button class="enlace" id="cambiar" type="button">Cambiar mi respuesta</button>
+    </div>
+  </section>
+
+  <!-- ===== Cierre ===== -->
+  <section class="cierre" id="cierre">
+    <figure class="cierre-foto">
+      <img alt="La pareja caminando por el campo" data-foto="cierre" data-ancho="100vw" data-parallax>
+    </figure>
+    <div class="cierre-contenido">
+      <div class="sello sube" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="sello-anillo">
+          <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#circulo" id="sello-texto"></textPath></text>
+        </svg>
+        <span class="sello-mono" id="sello-mono"></span>
+      </div>
+      <p class="cierre-frase titulo-anim" id="cierre-frase"></p>
+      <p class="cierre-nombres sube" id="cierre-nombres"></p>
+      <p class="cierre-fecha sube" id="cierre-fecha"></p>
+    </div>
+    <footer class="creditos">Invitación digital · Demo · Fotografías: Unsplash</footer>
+  </section>
+</main>
+
+<!-- ===== Visor de la galería ===== -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotografía" hidden>
+  <button class="visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar">Cerrar</button>
+  <button class="visor-nav visor-prev" id="visor-prev" type="button" aria-label="Foto anterior">←</button>
+  <figure class="visor-figura"><img id="visor-img" alt=""></figure>
+  <button class="visor-nav visor-next" id="visor-next" type="button" aria-label="Foto siguiente">→</button>
+  <p class="visor-cuenta" id="visor-cuenta"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="evento.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ana &amp; Luis · Nuestra boda</title>
+  <meta name="description" content="Están invitados a la boda de Ana y Luis · Sábado 17 de abril de 2027">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f1e9">
+  <!-- Vista previa al mandar el link por WhatsApp -->
+  <meta property="og:title" content="Ana & Luis · Nos casamos">
+  <meta property="og:description" content="Sábado 17 de abril de 2027 · Toca para abrir tu invitación">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="cerrada">
+
+  <!-- Sobre: lo primero que ve el invitado -->
+  <div class="sobre" id="sobre" role="dialog" aria-label="Invitación">
+    <div class="sobre-contenido">
+      <p class="mini">Has recibido una invitación</p>
+      <div class="monograma" aria-hidden="true"><span id="sobre-iniciales">A&amp;L</span></div>
+      <p class="sobre-para" id="sobre-para"></p>
+      <button class="boton" id="abrir" type="button">Abrir invitación</button>
+    </div>
+  </div>
+
+  <main id="invitacion">
+
+    <header class="portada">
+      <svg class="rama rama-arriba" viewBox="0 0 240 60" aria-hidden="true"><use href="#rama"/></svg>
+      <p class="mini revelar" id="tipo"></p>
+      <h1 class="nombres revelar" id="nombres"></h1>
+      <p class="fecha-grande revelar" id="fecha-grande"></p>
+      <p class="fecha-texto revelar" id="fecha-texto"></p>
+      <svg class="rama rama-abajo" viewBox="0 0 240 60" aria-hidden="true"><use href="#rama"/></svg>
+    </header>
+
+    <section class="tarjeta saludo revelar" id="saludo" hidden>
+      <p class="saludo-para" id="saludo-para"></p>
+      <p id="saludo-texto"></p>
+      <p class="lugares-reservados"><span id="saludo-lugares"></span></p>
+    </section>
+
+    <section class="seccion revelar">
+      <p class="frase" id="frase"></p>
+    </section>
+
+    <section class="seccion cuenta revelar" aria-label="Cuenta regresiva">
+      <h2>Faltan</h2>
+      <div class="reloj" id="reloj">
+        <div><span id="c-dias">0</span><small>días</small></div>
+        <div><span id="c-horas">0</span><small>horas</small></div>
+        <div><span id="c-min">0</span><small>min</small></div>
+        <div><span id="c-seg">0</span><small>seg</small></div>
+      </div>
+      <a class="enlace" id="calendario" target="_blank" rel="noopener">Agregar a mi calendario</a>
+    </section>
+
+    <section class="seccion revelar">
+      <h2>Con la bendición de</h2>
+      <div class="padres">
+        <div><p class="mini">Padres de la novia</p><p id="padres-novia"></p></div>
+        <div><p class="mini">Padres del novio</p><p id="padres-novio"></p></div>
+      </div>
+      <p class="mini">Padrinos</p>
+      <p id="padrinos"></p>
+    </section>
+
+    <section class="seccion" id="lugares"></section>
+
+    <section class="seccion revelar">
+      <h2>Itinerario</h2>
+      <ol class="itinerario" id="itinerario"></ol>
+    </section>
+
+    <section class="seccion revelar">
+      <h2>Código de vestimenta</h2>
+      <p class="vestimenta" id="vestimenta"></p>
+      <p class="nota" id="vestimenta-nota"></p>
+    </section>
+
+    <section class="seccion revelar">
+      <h2>Regalos</h2>
+      <p class="nota">Su presencia es nuestro mejor regalo, pero si desean tener un detalle con nosotros:</p>
+      <div class="regalos" id="regalos"></div>
+    </section>
+
+    <section class="seccion revelar" id="ninos-seccion">
+      <p class="nota" id="ninos"></p>
+    </section>
+
+    <!-- Confirmación de asistencia -->
+    <section class="tarjeta rsvp revelar" id="rsvp" aria-live="polite">
+      <h2>Confirma tu asistencia</h2>
+
+      <div id="rsvp-sin-codigo" hidden>
+        <p class="nota">Para confirmar, abre el link personal que te enviaron por WhatsApp.</p>
+      </div>
+
+      <form id="rsvp-form" hidden>
+        <p class="nota" id="rsvp-limite"></p>
+        <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
+          <label class="opcion"><input type="radio" name="va" value="si" required><span id="op-si">Sí, ahí estaré</span></label>
+          <label class="opcion"><input type="radio" name="va" value="no"><span id="op-no">No podré asistir</span></label>
+        </div>
+        <label class="campo" id="campo-cuantos" hidden>
+          <span>¿Cuántas personas asistirán?</span>
+          <select id="cuantos" name="cuantos"></select>
+        </label>
+        <label class="campo">
+          <span>Mensaje para los novios <small>(opcional)</small></span>
+          <textarea name="mensaje" id="mensaje" rows="3" maxlength="300"></textarea>
+        </label>
+        <button class="boton" type="submit">Enviar respuesta</button>
+      </form>
+
+      <div id="rsvp-gracias" hidden>
+        <p class="gracias-titulo" id="gracias-titulo"></p>
+        <p class="nota" id="gracias-texto"></p>
+        <button class="enlace" id="cambiar" type="button">Cambiar mi respuesta</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <div class="monograma chico" aria-hidden="true"><span id="pie-iniciales"></span></div>
+      <p id="pie-fecha"></p>
+      <p class="hecho">Invitación digital · Demo</p>
+    </footer>
+  </main>
+
+  <!-- Adorno: ramita dibujada -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="rama" viewBox="0 0 240 60">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M10 40 C 60 22, 120 18, 230 30"/>
+        <path d="M40 31 c -6 -12, -2 -20, 8 -24 c 2 10, -1 18, -8 24z"/>
+        <path d="M62 27 c 4 -12, 12 -16, 22 -14 c -4 9, -11 14, -22 14z"/>
+        <path d="M74 25 c -2 10, 2 18, 12 22 c 2 -10, -2 -17, -12 -22z"/>
+        <path d="M104 22 c 2 -12, 10 -18, 20 -18 c -2 10, -9 16, -20 18z"/>
+        <path d="M118 22 c 0 10, 6 17, 16 19 c 0 -10, -6 -16, -16 -19z"/>
+        <path d="M150 23 c 4 -11, 12 -15, 22 -13 c -4 9, -11 13, -22 13z"/>
+        <path d="M166 24 c -1 10, 4 17, 14 20 c 1 -10, -4 -16, -14 -20z"/>
+        <path d="M196 26 c 4 -9, 11 -12, 19 -10 c -4 7, -10 10, -19 10z"/>
+        <circle cx="232" cy="30" r="2.2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script src="evento.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

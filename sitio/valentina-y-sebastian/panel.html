@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de invitados</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --marfil:#F7F3EB; --blanco:#FFFEFA; --negro:#171614; --dorado:#B49A69; --champagne:#D8C5A5; --gris:#5f5a52; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin:0; background:var(--marfil); color:var(--negro); font-family:"Inter",system-ui,sans-serif; font-size:14.5px; line-height:1.45; }
+    main { max-width: 880px; margin: 0 auto; padding: 2.2rem 1rem 4rem; }
+    .eyebrow { font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--dorado); margin:0 0 .4rem; }
+    h1 { font-family:"Bodoni Moda",Georgia,serif; font-weight:400; font-size:2.4rem; line-height:1; margin:0; }
+    h1 i { color:var(--dorado); }
+    h2 { font-family:"Bodoni Moda",Georgia,serif; font-weight:400; font-size:1.4rem; margin:2rem 0 .8rem; }
+    .sub { color:var(--gris); margin:.5rem 0 1.5rem; }
+    .aviso { background:#fff7e6; border:1px solid #ecd9b0; padding:.8rem 1rem; font-size:.88rem; margin-bottom:1.5rem; }
+    .totales { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:.6rem; margin-bottom:.5rem; }
+    .total { background:var(--blanco); border:1px solid rgba(180,154,105,.3); padding:1rem; }
+    .total b { display:block; font-family:"Bodoni Moda",serif; font-weight:400; font-size:2.1rem; line-height:1; font-variant-numeric:lining-nums tabular-nums; }
+    .total span { color:var(--gris); font-size:.78rem; }
+    .lista { display:grid; gap:.6rem; }
+    .fila { background:var(--blanco); border:1px solid rgba(180,154,105,.3); padding:1rem; display:grid; gap:.6rem; grid-template-columns:1fr auto; align-items:center; }
+    .nombre { font-weight:500; font-size:1.02rem; }
+    .meta { color:var(--gris); font-size:.83rem; }
+    .nota { grid-column:1/-1; color:var(--gris); font-size:.86rem; border-left:2px solid var(--dorado); padding-left:.7rem; }
+    .estado { font-size:.72rem; font-weight:500; padding:.25rem .65rem; white-space:nowrap; letter-spacing:.04em; }
+    .si { background:#e3efdf; color:#2f5a2a; } .no { background:#f6e2df; color:#8a3328; } .pend { background:#eee9df; color:#6b6355; }
+    .acciones { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.5rem; }
+    .acciones a, .acciones button { font:inherit; font-size:.82rem; text-decoration:none; cursor:pointer; padding:.5rem .8rem; border:1px solid rgba(23,22,20,.2); background:var(--marfil); color:var(--negro); }
+    .acciones .wa { background:var(--negro); border-color:var(--negro); color:var(--blanco); }
+    .link { grid-column:1/-1; font-family:ui-monospace,Consolas,monospace; font-size:.78rem; color:var(--gris); word-break:break-all; }
+    .vacio { color:var(--gris); font-style:italic; }
+    .acceso { background:var(--blanco); border:1px solid rgba(180,154,105,.3); padding:1.4rem; display:grid; gap:.7rem; max-width:420px; }
+    .acceso label { font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--gris); }
+    .acceso input { font:inherit; font-size:16px; padding:.7rem .8rem; border:1px solid rgba(23,22,20,.25); background:var(--marfil); }
+    .acceso button, .actualizar { font:inherit; cursor:pointer; padding:.7rem 1rem; border:1px solid var(--negro); background:var(--negro); color:var(--blanco); }
+    .actualizar { background:none; color:var(--negro); padding:.45rem .8rem; font-size:.82rem; }
+    .error { color:#9a3b2e; font-size:.85rem; margin:0; min-height:1.2em; }
+    .barra-panel { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; color:var(--gris); font-size:.82rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Panel de los novios</p>
+  <h1 id="titulo"></h1>
+  <p class="sub" id="sub"></p>
+  <p class="aviso" id="aviso-demo" hidden><b>Demo:</b> las confirmaciones se guardan solo en este navegador.
+    Para recibirlas de verdad, conecta Google Sheets (ver CONECTAR-GOOGLE-SHEETS.md).</p>
+
+  <form class="acceso" id="acceso" hidden>
+    <label for="clave">Contraseña del panel</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <button type="submit" id="entrar">Entrar</button>
+    <p class="error" id="error" aria-live="polite"></p>
+  </form>
+
+  <div id="contenido" hidden>
+  <div class="barra-panel"><span id="estado-carga"></span><button class="actualizar" id="actualizar" type="button" hidden>Actualizar</button></div>
+  <div class="totales" id="totales"></div>
+  <h2>Invitaciones personales</h2>
+  <div class="lista" id="lista"></div>
+  <h2>Confirmaciones sin link personal</h2>
+  <div class="lista" id="libres"></div>
+  </div>
+</main>
+
+<script src="evento.js"></script>
+<script>
+(() => {
+  const E = window.EVENTO;
+  const $ = (id) => document.getElementById(id);
+  const base = new URL("./", location.href).href;
+  const leerClave = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const el = (tag, cls, txt) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, txt != null ? { textContent: txt } : {});
+
+  $("titulo").replaceChildren(E.novios[0] + " ", el("i", null, "&"), " " + E.novios[1]);
+  $("sub").textContent = `${E.fechaTexto} · ${E.lugar.nombre} · ${E.invitados.length} invitaciones`;
+
+  function estado(r) {
+    if (!r) return el("span", "estado pend", "Pendiente");
+    return r.va === "si" ? el("span", "estado si", `Asiste · ${r.cuantos}`) : el("span", "estado no", "No asiste");
+  }
+  function notas(fila, r) {
+    if (r && r.restricciones) fila.append(el("div", "nota", `Restricciones: ${r.restricciones}`));
+  }
+
+  // ----- De dónde salen las respuestas -----
+  const remoto = !!E.rsvpEndpoint;
+  let remotas = [];
+  const respuestaDe = (codigo) => remoto
+    ? remotas.find((r) => r.codigo === codigo) || null
+    : leerClave(`rsvp:${E.id}:${codigo}`);
+  const respuestasLibres = () => remoto
+    ? remotas.filter((r) => !r.codigo)
+    : Object.keys(localStorage).filter((k) => k.startsWith(`rsvp:${E.id}:libre:`)).map(leerClave).filter(Boolean);
+
+  async function cargar(clave) {
+    const res = await fetch(E.rsvpEndpoint, { method: "POST", body: JSON.stringify({ accion: "panel", evento: E.id, clave }) });
+    const j = await res.json().catch(() => null);
+    if (!j) throw new Error("red");
+    if (!j.ok) throw new Error(j.error || "servidor");
+    remotas = j.respuestas;
+    $("estado-carga").textContent = `Actualizado a las ${new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}`;
+  }
+
+  function pintar() {
+    let lugares = 0, van = 0, noVan = 0, pend = 0;
+    $("lista").innerHTML = "";
+    E.invitados.forEach((g) => {
+      const r = respuestaDe(g.codigo);
+      lugares += g.lugares;
+      if (!r) pend++; else if (r.va === "si") van += r.cuantos; else noVan++;
+
+      const link = `${base}?i=${g.codigo}`;
+      const mensaje = `${g.nombre} ✨\n\n${E.novios[0]} y ${E.novios[1]} ${g.lugares > 1 ? "los" : "te"} invitan a celebrar su boda el ${E.fechaTexto.toLowerCase()} en ${E.lugar.nombre}.\n\nAbre ${g.lugares > 1 ? "su" : "tu"} invitación aquí:\n${link}`;
+      const tel = (g.telefono || "").replace(/\D/g, "");
+
+      const fila = el("div", "fila");
+      const info = el("div");
+      info.append(el("div", "nombre", g.nombre), el("div", "meta", `${g.lugares} ${g.lugares === 1 ? "lugar" : "lugares"} · código ${g.codigo}`));
+      const acciones = el("div", "acciones");
+      const wa = Object.assign(el("a", "wa", "Enviar por WhatsApp"), { href: `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`, target: "_blank", rel: "noopener" });
+      const copiar = Object.assign(el("button", null, "Copiar link"), { type: "button" });
+      copiar.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(link); copiar.textContent = "¡Copiado!"; } catch { copiar.textContent = "No se pudo copiar"; }
+        setTimeout(() => (copiar.textContent = "Copiar link"), 1600);
+      });
+      const ver = Object.assign(el("a", null, "Ver invitación"), { href: link, target: "_blank", rel: "noopener" });
+      acciones.append(wa, copiar, ver);
+      fila.append(info, estado(r), el("div", "link", link), acciones);
+      notas(fila, r);
+      $("lista").append(fila);
+    });
+
+    // Respuestas de quien abrió la invitación general
+    $("libres").innerHTML = "";
+    const libres = respuestasLibres();
+    libres.forEach((r) => {
+      if (r.va === "si") van += r.cuantos; else noVan++;
+      const fila = el("div", "fila");
+      const info = el("div");
+      info.append(el("div", "nombre", r.nombre), el("div", "meta", r.va === "si" ? `${r.acompanantes} acompañante(s)` : "—"));
+      fila.append(info, estado(r));
+      notas(fila, r);
+      $("libres").append(fila);
+    });
+    if (!libres.length) $("libres").append(el("p", "vacio", "Nadie ha confirmado desde el link general."));
+
+    $("totales").innerHTML = "";
+    [[lugares, "lugares reservados"], [van, "personas confirmadas"], [noVan, "no asistirán"], [pend, "sin responder"]].forEach(([n, t]) => {
+      const d = el("div", "total");
+      d.append(el("b", null, n), el("span", null, t));
+      $("totales").append(d);
+    });
+  }
+  // ----- Arranque -----
+  if (!remoto) {
+    $("aviso-demo").hidden = false;
+    $("contenido").hidden = false;
+    pintar();
+    addEventListener("storage", pintar);
+    addEventListener("focus", pintar);
+    return;
+  }
+
+  const recordada = sessionStorage.getItem(`panel:${E.id}`);
+  async function entrar(clave, silencioso) {
+    $("entrar").disabled = true;
+    $("error").textContent = silencioso ? "" : "Revisando…";
+    try {
+      await cargar(clave);
+      sessionStorage.setItem(`panel:${E.id}`, clave);
+      $("error").textContent = "";
+      $("acceso").hidden = true;
+      $("contenido").hidden = false;
+      $("actualizar").hidden = false;
+      pintar();
+    } catch (err) {
+      $("acceso").hidden = false;
+      sessionStorage.removeItem(`panel:${E.id}`);
+      $("error").textContent = err.message === "clave" ? "Esa contraseña no es correcta." : "No se pudo conectar. Revisa tu internet e inténtalo de nuevo.";
+    } finally {
+      $("entrar").disabled = false;
+    }
+  }
+  $("acceso").addEventListener("submit", (e) => { e.preventDefault(); entrar($("clave").value.trim()); });
+  $("actualizar").addEventListener("click", async () => {
+    $("actualizar").disabled = true;
+    try { await cargar(sessionStorage.getItem(`panel:${E.id}`)); pintar(); }
+    catch { $("estado-carga").textContent = "No se pudo actualizar. Inténtalo de nuevo."; }
+    finally { $("actualizar").disabled = false; }
+  });
+  if (recordada) entrar(recordada, true); else $("acceso").hidden = false;
+})();
+</script>
+</body>
+</html>
