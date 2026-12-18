@@ -106,6 +106,62 @@
       : `Hemos reservado ${invitado.lugares} lugares en su honor`).hidden = false;
   }
 
+  function pintarRegalos() {
+    const R = E.regalos;
+    const mesas = (R && R.mesas) || [];
+    if (!R || (!mesas.length && !R.sobres)) {
+      $("regalos").hidden = true;
+      const enlace = document.querySelector('.barra-links a[href="#regalos"]');
+      if (enlace) enlace.hidden = true;
+      return;
+    }
+    texto("regalos-texto", R.texto || "");
+    const crear = (tag, clase, contenido) => {
+      const el = document.createElement(tag);
+      if (clase) el.className = clase;
+      if (contenido) el.textContent = contenido;
+      return el;
+    };
+    const grid = $("regalos-grid");
+    mesas.forEach((m) => {
+      const tarjeta = crear("article", "regalo sube");
+      tarjeta.append(crear("p", "regalo-tipo", "Mesa de regalos"), crear("h4", "regalo-tienda", m.tienda));
+      if (m.numero) {
+        const num = crear("p", "regalo-num", "Número de evento");
+        num.append(crear("b", "", m.numero));
+        tarjeta.append(num);
+      }
+      if (m.url) {
+        const a = crear("a", "btn btn-oscuro");
+        a.href = m.url; a.target = "_blank"; a.rel = "noopener";
+        a.append(crear("span", "", "Ver mesa de regalos"));
+        tarjeta.append(a);
+      }
+      if (m.numero) {
+        const copiar = crear("button", "enlace", "Copiar número");
+        copiar.type = "button";
+        copiar.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(m.numero); }
+          catch {
+            const t = document.createElement("textarea");
+            t.value = m.numero; document.body.append(t); t.select();
+            document.execCommand("copy"); t.remove();
+          }
+          copiar.textContent = "Número copiado";
+          setTimeout(() => { copiar.textContent = "Copiar número"; }, 2200);
+        });
+        tarjeta.append(copiar);
+      }
+      grid.append(tarjeta);
+    });
+    if (R.sobres) {
+      const tarjeta = crear("article", "regalo sube");
+      tarjeta.insertAdjacentHTML("beforeend", '<svg class="regalo-sobre-icono" viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="47" height="33"/><path d="M.5.5 24 19 47.5.5"/></svg>');
+      tarjeta.append(crear("p", "regalo-tipo", "El día de la boda"), crear("h4", "regalo-tienda", "Lluvia de sobres"), crear("p", "regalo-sobre-texto", R.sobres));
+      grid.append(tarjeta);
+    }
+  }
+
   texto("historia-titulo", E.historia.titulo);
   texto("historia-texto", E.historia.texto);
   texto("historia-pie", E.historia.pie);
@@ -120,6 +176,7 @@
   texto("det-dir", E.lugar.direccion);
   if (E.lugar.etiqueta) texto("det-etiqueta", E.lugar.etiqueta); else $("det-etiqueta-fila").hidden = true;
   $("btn-mapa").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(E.lugar.mapa || `${E.lugar.nombre}, ${E.lugar.direccion}`)}`;
+  pintarRegalos();
   const utc = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   $("btn-cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + `&text=${encodeURIComponent(`Boda de ${n1} y ${n2}`)}`

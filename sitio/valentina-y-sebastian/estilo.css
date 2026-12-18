@@ -463,6 +463,51 @@ body.abierta .barra.escondida { transform: translateY(-101%); }
 .anim .filete { transform: scaleX(0); }
 .anim .sube { opacity: 0; transform: translateY(26px); }
 .anim .revela-foto { clip-path: inset(100% 0% 0% 0%); }
+/* =========================================================
+   MESA DE REGALOS
+   ========================================================= */
+.regalos {
+  padding: 16svh var(--pad);
+  text-align: center;
+  background: var(--blanco);
+  border-top: 1px solid rgba(180,154,105,.25); border-bottom: 1px solid rgba(180,154,105,.25);
+}
+.regalos .etiqueta { justify-content: center; }
+.regalos .etiqueta::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .6; }
+.regalos-titulo {
+  margin: 0 0 22px; font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 5.4rem); line-height: 1; letter-spacing: -.02em;
+}
+.regalos-texto { max-width: 34ch; margin: 0 auto 52px; font-size: 1.25rem; line-height: 1.55; color: var(--gris); }
+.regalos-grid { display: grid; gap: 18px; max-width: 860px; margin: 0 auto; }
+.regalo {
+  position: relative; padding: 44px 26px 38px;
+  border: 1px solid rgba(180,154,105,.45);
+  background: var(--marfil);
+}
+.regalo::before {
+  content: ""; position: absolute; inset: 7px; pointer-events: none;
+  border: 1px solid rgba(180,154,105,.22);
+}
+.regalo-tipo {
+  margin: 0 0 14px; font-family: var(--sans); font-size: 9.5px; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--dorado);
+}
+.regalo-tienda {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.05; letter-spacing: -.01em;
+}
+.regalo-num { margin: 18px 0 26px; font-size: 1.15rem; color: var(--gris); }
+.regalo-num b {
+  display: block; margin-top: 4px; font-family: var(--display); font-weight: 400;
+  font-size: 1.6rem; letter-spacing: .12em; color: var(--negro);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.regalo .btn { width: 100%; }
+.regalo .enlace { margin-top: 20px; align-self: center; }
+.regalo-sobre-icono { display: block; width: 46px; margin: 0 auto 18px; color: var(--dorado); }
+.regalo-sobre-texto { max-width: 26ch; margin: 16px auto 0; font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--gris); }
+
 .anim .detalles-marco { clip-path: inset(3% 4% 3% 4% round 14px); }
 
 /* =========================================================
@@ -491,6 +536,8 @@ body.abierta .barra.escondida { transform: translateY(-101%); }
   .g5 { grid-column: 9 / 13; margin-top: -4vh; }
   .g6 { grid-column: 3 / 8; margin-top: 4vh; }
   .rsvp { padding-top: 20vh; }
+  .regalos-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .regalo { padding: 56px 44px 48px; display: flex; flex-direction: column; justify-content: center; }
 }
 
 /* =========================================================

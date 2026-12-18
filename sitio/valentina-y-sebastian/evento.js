@@ -31,6 +31,16 @@ window.EVENTO = {
     etiqueta: "Etiqueta rigurosa",
   },
 
+  // Mesa de regalos. Para quitar la sección, borra este bloque.
+  regalos: {
+    texto: "Tu presencia es nuestro mejor regalo. Si además deseas tener un detalle con nosotros, aquí te dejamos algunas opciones.",
+    mesas: [
+      // Número de ejemplo: cámbialo por el número de evento real de Liverpool
+      { tienda: "Liverpool", numero: "51234567", url: "https://mesaderegalos.liverpool.com.mx/milistaderegalo/51234567" },
+    ],
+    sobres: "El día de la boda también habrá lluvia de sobres en la recepción.",
+  },
+
   despedida: "Gracias por ser parte de nuestra historia. Te esperamos para celebrar el amor.",
 
   // Fotos: un id de Unsplash ("photo-...") o una ruta propia ("fotos/portada.jpg")
