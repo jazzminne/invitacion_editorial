@@ -421,7 +421,11 @@ body.abierta .barra.escondida { transform: translateY(-101%); }
 .cierre-fecha { margin: 0; font-family: var(--sans); font-size: 11px; letter-spacing: .42em; padding-left: .42em; color: var(--champagne); }
 .creditos {
   position: absolute; left: 0; right: 0; bottom: 18px;
-  font-family: var(--sans); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; opacity: .5;
+  font-family: var(--sans); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; opacity: .62;
+}
+.creditos .marca {
+  margin-left: .3em; font-family: var(--display); font-style: italic; font-size: 15px;
+  letter-spacing: .04em; text-transform: none; color: var(--champagne);
 }
 
 /* =========================================================
